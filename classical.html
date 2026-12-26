@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Travels | Explore the World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f8f7f2;
+    color: #26352d;
+}
+
+header {
+    background: #123d32;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+}
+
+.hero {
+    min-height: 550px;
+    background: linear-gradient(
+        rgba(0,0,0,.45),
+        rgba(0,0,0,.45)
+    ), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b')
+    center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #c69b52;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #123d32;
+}
+
+.destinations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #0001;
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 18px;
+}
+
+.card p {
+    padding: 0 18px 20px;
+}
+
+.about {
+    background: #e8eee8;
+}
+
+.booking {
+    background: #123d32;
+    color: white;
+}
+
+.booking h2 {
+    color: white;
+}
+
+form {
+    max-width: 500px;
+    margin: 25px auto 0;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    background: #c69b52;
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+footer {
+    background: #09271f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CLASSICAL TRAVELS</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#about">About</a>
+        <a href="#booking">Book Now</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div>
+        <h1>Explore The World</h1>
+        <p>Your Journey, Our Passion. Discover Beautiful Destinations.</p>
+        <a href="#destinations" class="btn">Explore Destinations</a>
+    </div>
+</div>
+
+<section id="destinations">
+    <h2>Popular Destinations</h2>
+    <p>Discover unforgettable experiences with Classical Travels.</p>
+
+    <div class="destinations">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5">
+            <h3>Kenya Safari</h3>
+            <p>Experience wildlife and beautiful African landscapes.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8">
+            <h3>Maldives</h3>
+            <p>Relax on beautiful beaches and turquoise waters.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+            <h3>Europe</h3>
+            <p>Explore historic cities and breathtaking scenery.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Classical Travels</h2>
+    <p>
+        Classical Travels is dedicated to making every journey
+        memorable. We help you discover amazing destinations,
+        plan exciting adventures and enjoy stress-free travel.
+        Your dream holiday begins with us!
+    </p>
+</section>
+
+<section class="booking" id="booking">
+    <h2>Book Your Next Adventure</h2>
+    <p>Let us help you plan your perfect holiday.</p>
+
+    <form onsubmit="sendBooking(event)">
+        <input type="text" id="name" placeholder="Your Full Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <select id="destination" required>
+            <option value="">Choose Destination</option>
+            <option>Kenya</option>
+            <option>Maldives</option>
+            <option>Europe</option>
+            <option>Dubai</option>
+            <option>Other</option>
+        </select>
+
+        <input type="date" id="date" required>
+        <textarea id="message" placeholder="Your travel requirements"></textarea>
+
+        <button type="submit">Send Booking Request</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Classical Travels. All Rights Reserved.</p>
+    <p>Your Journey, Our Passion.</p>
+</footer>
+
+
+<script>
+function sendBooking(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const destination = document.getElementById("destination").value;
+    const date = document.getElementById("date").value;
+    const message = document.getElementById("message").value;
+
+    const phoneNumber = "254794573341";
+
+    const bookingDetails =
+`NEW BOOKING - CLASSICAL TRAVELS
+
+Customer Name: ${name}
+Email: ${email}
+Destination: ${destination}
+Travel Date: ${date}
+Requirements: ${message}`;
+
+    const whatsappURL =
+        "https://wa.me/" + phoneNumber +
+        "?text=" + encodeURIComponent(bookingDetails);
+
+    window.open(whatsappURL, "_blank");
+
+    alert("Thank you " + name + "! Your booking request is ready.");
+}
+</script>
+
+
+
+
+</body>
+</html>
